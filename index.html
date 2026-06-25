@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>André Luiz — Fotografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="cabecalho">
+    <span class="cabecalho-logo">AL</span>
+    <nav class="cabecalho-nav">
+      <a href="#sobre">Sobre</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <!-- Collage de fundo: 6 imagens independentes em grid 3x2 -->
+    <div class="hero-collage">
+      <div class="collage-cel" style="background-image: url('./imgs/img01.jpg')"></div>
+      <div class="collage-cel" style="background-image: url('./imgs/trabalho-01.jpg')"></div>
+      <div class="collage-cel" style="background-image: url('./imgs/trabalho-02.jpg')"></div>
+      <div class="collage-cel" style="background-image: url('./imgs/trabalho-03.jpg')"></div>
+      <div class="collage-cel" style="background-image: url('./imgs/trabalho-04-2.jpg')"></div>
+      <div class="collage-cel" style="background-image: url('./imgs/trabalho-05.jpg')"></div>
+    </div>
+    <!-- Overlay escurecedor sobre o collage -->
+    <div class="hero-overlay"></div>
+    <div class="hero-conteudo">
+      <span class="hero-label">São Paulo · Disponível no mundo</span>
+      <h1 class="hero-nome">
+        <span class="hero-linha hero-linha--andre">ANDRÉ</span>
+        <span class="hero-linha hero-linha--luiz">LUIZ</span>
+      </h1>
+      <p class="hero-subtitulo">Fotografia de moda &amp; editorial</p>
+      <a href="#portfolio" class="hero-cta">Ver trabalhos</a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span class="hero-scroll-linha"></span>
+      <span class="hero-scroll-texto">scroll</span>
+    </div>
+  </section>
+
+  <!-- ===== SOBRE ===== -->
+  <section class="sobre" id="sobre">
+    <div class="sobre-inner">
+      <div class="sobre-imagem">
+        <div class="sobre-foto"></div>
+        <span class="sobre-badge">10+ anos de experiência</span>
+      </div>
+      <div class="sobre-texto">
+        <span class="secao-label">001 — Sobre</span>
+        <h2 class="sobre-titulo">Capturo o instante antes do instante.</h2>
+        <p>Fotógrafo editorial baseado em São Paulo, especializado em moda, retratos e campanhas de marca. Trabalho com
+          luz natural e controlada para criar imagens que existem entre o documental e o onírico.</p>
+        <p>Clientes incluem marcas independentes, estúdios de design e editoras de moda em todo o Brasil.</p>
+        <div class="sobre-stats">
+          <div class="sobre-stat">
+            <span class="sobre-stat-numero">340+</span>
+            <span class="sobre-stat-label">Ensaios realizados</span>
+          </div>
+          <div class="sobre-stat">
+            <span class="sobre-stat-numero">12</span>
+            <span class="sobre-stat-label">Países visitados</span>
+          </div>
+          <div class="sobre-stat">
+            <span class="sobre-stat-numero">48</span>
+            <span class="sobre-stat-label">Publicações</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section class="portfolio" id="portfolio">
+    <div class="portfolio-header">
+      <span class="secao-label">002 — Portfolio</span>
+      <h2 class="portfolio-titulo">Trabalhos selecionados</h2>
+    </div>
+    <div class="portfolio-grade">
+
+      <!-- Card 1: Coleção Inverno -->
+      <input type="checkbox" id="modal-1" class="modal-toggle">
+      <article class="portfolio-card portfolio-card--grande">
+        <label for="modal-1" class="portfolio-card-label">
+          <div class="portfolio-card-imagem grad-1"></div>
+          <div class="portfolio-card-info">
+            <span class="portfolio-card-categoria">Moda editorial</span>
+            <h3 class="portfolio-card-titulo">Coleção Inverno</h3>
+            <span class="portfolio-card-hint">clique para ver o editorial</span>
+          </div>
+        </label>
+      </article>
+      <!-- Modal rolo câmera: Coleção Inverno -->
+      <div class="rolo-modal">
+        <label for="modal-1" class="rolo-fechar">✕ fechar</label>
+        <div class="rolo-header">
+          <span class="rolo-categoria">Moda editorial</span>
+          <h3 class="rolo-titulo">Coleção Inverno</h3>
+        </div>
+        <div class="rolo-filme">
+          <div class="rolo-perfuracao rolo-perfuracao--topo"></div>
+          <div class="rolo-fotos">
+            <!-- Grupo 1: fotos originais -->
+            <div class="rolo-foto grad-1" style="background-image: url('./imgs/trabalho-01.jpg')"></div>
+            <div class="rolo-foto grad-2" style="background-image: url('./imgs/portfolio/inverno/01.jpg')"></div>
+            <div class="rolo-foto grad-3" style="background-image: url('./imgs/portfolio/inverno/02.jpg')"></div>
+            <div class="rolo-foto grad-4" style="background-image: url('./imgs/portfolio/inverno/03.jpg')"></div>
+            <div class="rolo-foto grad-5" style="background-image: url('./imgs/portfolio/inverno/04.jpg')"></div>
+            <div class="rolo-foto grad-1" style="background-image: url('./imgs/portfolio/inverno/05.jpg')"></div>
+
+          </div>
+          <div class="rolo-perfuracao rolo-perfuracao--base"></div>
+        </div>
+      </div>
+
+      <!-- Card 2: Série Luz Dura -->
+      <input type="checkbox" id="modal-2" class="modal-toggle">
+      <article class="portfolio-card">
+        <label for="modal-2" class="portfolio-card-label">
+          <div class="portfolio-card-imagem grad-2"></div>
+          <div class="portfolio-card-info">
+            <span class="portfolio-card-categoria">Retrato</span>
+            <h3 class="portfolio-card-titulo">Série Luz Dura</h3>
+            <span class="portfolio-card-hint">clique para ver o editorial</span>
+          </div>
+        </label>
+      </article>
+      <div class="rolo-modal">
+        <label for="modal-2" class="rolo-fechar">✕ fechar</label>
+        <div class="rolo-header">
+          <span class="rolo-categoria">Retrato</span>
+          <h3 class="rolo-titulo">Série Luz Dura</h3>
+        </div>
+        <div class="rolo-filme">
+          <div class="rolo-perfuracao rolo-perfuracao--topo"></div>
+          <div class="rolo-fotos">
+            <div class="rolo-foto grad-2" style="background-image: url('./imgs/trabalho-02.jpg')"></div>
+            <div class="rolo-foto grad-4" style="background-image: url('./imgs/portfolio/luz_dura/01.jpg')"></div>
+            <div class="rolo-foto grad-1" style="background-image: url('./imgs/portfolio/luz_dura/02.jpg')"></div>
+            <div class="rolo-foto grad-3" style="background-image: url('./imgs/portfolio/luz_dura/03.jpg')"></div>
+            <div class="rolo-foto grad-5" style="background-image: url('./imgs/portfolio/luz_dura/04.jpg')"></div>
+            <div class="rolo-foto grad-2" style="background-image: url('./imgs/portfolio/luz_dura/05.jpg')"></div>
+          </div>
+          <div class="rolo-perfuracao rolo-perfuracao--base"></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Identidade Urbana -->
+      <input type="checkbox" id="modal-3" class="modal-toggle">
+      <article class="portfolio-card">
+        <label for="modal-3" class="portfolio-card-label">
+          <div class="portfolio-card-imagem grad-3"></div>
+          <div class="portfolio-card-info">
+            <span class="portfolio-card-categoria">Campanha</span>
+            <h3 class="portfolio-card-titulo">Identidade Urbana</h3>
+            <span class="portfolio-card-hint">clique para ver o editorial</span>
+          </div>
+        </label>
+      </article>
+      <div class="rolo-modal">
+        <label for="modal-3" class="rolo-fechar">✕ fechar</label>
+        <div class="rolo-header">
+          <span class="rolo-categoria">Campanha</span>
+          <h3 class="rolo-titulo">Identidade Urbana</h3>
+        </div>
+        <div class="rolo-filme">
+          <div class="rolo-perfuracao rolo-perfuracao--topo"></div>
+          <div class="rolo-fotos">
+            <div class="rolo-foto grad-3" style="background-image: url('./imgs/trabalho-03.jpg')"></div>
+            <div class="rolo-foto grad-5" style="background-image: url('./imgs/portfolio/urbana/01.jpg')"></div>
+            <div class="rolo-foto grad-2" style="background-image: url('./imgs/portfolio/urbana/02.jpg')"></div>
+            <div class="rolo-foto grad-1" style="background-image: url('./imgs/portfolio/urbana/03.jpg')"></div>
+            <div class="rolo-foto grad-4" style="background-image: url('./imgs/portfolio/urbana/04.jpg')"></div>
+            <div class="rolo-foto grad-3" style="background-image: url('./imgs/portfolio/urbana/05.jpg')"></div>
+          </div>
+          <div class="rolo-perfuracao rolo-perfuracao--base"></div>
+        </div>
+      </div>
+
+      <!-- Card 4: Silhuetas -->
+      <input type="checkbox" id="modal-4" class="modal-toggle">
+      <article class="portfolio-card">
+        <label for="modal-4" class="portfolio-card-label">
+          <div class="portfolio-card-imagem grad-4"></div>
+          <div class="portfolio-card-info">
+            <span class="portfolio-card-categoria">Retrato</span>
+            <h3 class="portfolio-card-titulo">Silhuetas</h3>
+            <span class="portfolio-card-hint">clique para ver o editorial</span>
+          </div>
+        </label>
+      </article>
+      <div class="rolo-modal">
+        <label for="modal-4" class="rolo-fechar">✕ fechar</label>
+        <div class="rolo-header">
+          <span class="rolo-categoria">Retrato</span>
+          <h3 class="rolo-titulo">Silhuetas</h3>
+        </div>
+        <div class="rolo-filme">
+          <div class="rolo-perfuracao rolo-perfuracao--topo"></div>
+          <div class="rolo-fotos">
+            <div class="rolo-foto grad-4" style="background-image: url('./imgs/trabalho-04-2.jpg')"></div>
+            <div class="rolo-foto grad-1" style="background-image: url('./imgs/portfolio/silhuetas/01.jpg')"></div>
+            <div class="rolo-foto grad-3" style="background-image: url('./imgs/portfolio/silhuetas/02.jpg')"></div>
+            <div class="rolo-foto grad-5" style="background-image: url('./imgs/portfolio/silhuetas/03.jpg')"></div>
+            <div class="rolo-foto grad-2" style="background-image: url('./imgs/portfolio/silhuetas/04.jpg')"></div>
+            <div class="rolo-foto grad-4" style="background-image: url('./imgs/portfolio/silhuetas/05.jpg')"></div>
+          </div>
+          <div class="rolo-perfuracao rolo-perfuracao--base"></div>
+        </div>
+      </div>
+
+      <!-- Card 5: Verão Profundo -->
+      <input type="checkbox" id="modal-5" class="modal-toggle">
+      <article class="portfolio-card portfolio-card--grande">
+        <label for="modal-5" class="portfolio-card-label">
+          <div class="portfolio-card-imagem grad-5"></div>
+          <div class="portfolio-card-info">
+            <span class="portfolio-card-categoria">Moda editorial</span>
+            <h3 class="portfolio-card-titulo">Verão Profundo</h3>
+            <span class="portfolio-card-hint">clique para ver o editorial</span>
+          </div>
+        </label>
+      </article>
+      <div class="rolo-modal">
+        <label for="modal-5" class="rolo-fechar">✕ fechar</label>
+        <div class="rolo-header">
+          <span class="rolo-categoria">Moda editorial</span>
+          <h3 class="rolo-titulo">Verão Profundo</h3>
+        </div>
+        <div class="rolo-filme">
+          <div class="rolo-perfuracao rolo-perfuracao--topo"></div>
+          <div class="rolo-fotos">
+            <div class="rolo-foto grad-5" style="background-image: url('./imgs/trabalho-05-2.jpg')"></div>
+            <div class="rolo-foto grad-3" style="background-image: url('./imgs/portfolio/verao_profundo/01.jpg')"></div>
+            <div class="rolo-foto grad-1" style="background-image: url('./imgs/portfolio/verao_profundo/02.jpg')"></div>
+            <div class="rolo-foto grad-4" style="background-image: url('./imgs/portfolio/verao_profundo/03.jpg')"></div>
+            <div class="rolo-foto grad-2" style="background-image: url('./imgs/portfolio/verao_profundo/04.jpg')"></div>
+            <div class="rolo-foto grad-5" style="background-image: url('./imgs/portfolio/verao_profundo/05.jpg')"></div>
+          </div>
+          <div class="rolo-perfuracao rolo-perfuracao--base"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTATO ===== -->
+  <section class="contato" id="contato">
+    <div class="contato-inner">
+      <div class="contato-texto">
+        <span class="secao-label">003 — Contato</span>
+        <h2 class="contato-titulo">Vamos criar algo juntos.</h2>
+        <p>Disponível para projetos editoriais, campanhas de marca e retratos autorais. Respondo em até 48h.</p>
+        <div class="contato-links">
+          <a href="mailto:contato@andreluiz.foto" class="contato-link">contato@andreluiz.foto</a>
+          <a href="#" class="contato-link">@andreluiz.foto</a>
+        </div>
+      </div>
+      <form class="contato-form" action="#" method="post">
+        <div class="form-campo">
+          <input type="text" id="nome" name="nome" placeholder=" " required>
+          <label for="nome">Seu nome</label>
+          <span class="form-linha"></span>
+        </div>
+        <div class="form-campo">
+          <input type="email" id="email" name="email" placeholder=" " required>
+          <label for="email">Seu e-mail</label>
+          <span class="form-linha"></span>
+        </div>
+        <div class="form-campo">
+          <textarea id="mensagem" name="mensagem" rows="4" placeholder=" " required></textarea>
+          <label for="mensagem">Sua mensagem</label>
+          <span class="form-linha"></span>
+        </div>
+        <button type="submit" class="form-botao">Enviar mensagem</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <span class="rodape-logo">AL</span>
+    <span class="rodape-copy">© 2025 André Luiz. Todos os direitos reservados.</span>
+    <span class="rodape-feito">Fotografia &amp; Arte</span>
+  </footer>
+
+</body>
+
+</html>

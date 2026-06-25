@@ -1,0 +1,1141 @@
+/* ============================================
+   CUSTOM PROPERTIES
+   ============================================ */
+:root {
+  --preto: #080808;
+  --branco-osso: #F0EDE8;
+  --ambar: #C8A882;
+  --grafite: #1A1A1A;
+  --grafite-medio: #2A2A2A;
+  --texto-secundario: #888;
+
+  --fonte-display: 'Bebas Neue', sans-serif;
+  --fonte-corpo: 'DM Sans', sans-serif;
+  --fonte-mono: 'DM Mono', monospace;
+
+  --transicao: 0.4s ease;
+  --transicao-rapida: 0.2s ease;
+}
+
+/* ============================================
+   RESET
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--preto);
+  color: var(--branco-osso);
+  font-family: var(--fonte-corpo);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.secao-label {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  margin-bottom: 1.25rem;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.cabecalho {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background: linear-gradient(to bottom, rgba(8, 8, 8, 0.95), transparent);
+}
+
+.cabecalho-logo {
+  font-family: var(--fonte-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  color: var(--ambar);
+}
+
+.cabecalho-nav {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.cabecalho-nav a {
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--branco-osso);
+  opacity: 0.6;
+  transition: opacity var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+.cabecalho-nav a:hover {
+  opacity: 1;
+  color: var(--ambar);
+}
+
+/* ============================================
+   HERO
+   Fundo: collage de gradientes em grid animado,
+   simulando um mosaico de fotos.
+   Nome: leve glassmorphism (blur) flutuando sobre 
+   o collage.
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 6vw;
+  overflow: hidden;
+}
+
+/* COLLAGE DE BACKGROUND: grid 3x2 de imagens (célula).*/
+.hero-collage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.collage-cel {
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.45) saturate(0.8);
+}
+
+.collage-cel:nth-child(odd) {
+  background-position: center 30%;
+}
+
+.collage-cel:nth-child(even) {
+  background-position: center 70%;
+}
+
+/* Overlay escurecedor + vinheta brilho gradual (vignette) sobre o collage */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse at center,
+      rgba(8, 8, 8, 0.2) 0%,
+      rgba(8, 8, 8, 0.6) 60%,
+      rgba(8, 8, 8, 0.92) 100%);
+  pointer-events: none;
+}
+
+/* Animação lenta de brilho no collage inteiro - vignette*/
+@keyframes collage-drift {
+  0% {
+    filter: brightness(0.9);
+  }
+
+  50% {
+    filter: brightness(1.05);
+  }
+
+  100% {
+    filter: brightness(0.95);
+  }
+}
+
+.hero-conteudo {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-label {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+
+/* NOME COM GLASSMORPHISM:
+   O nome flutua sobre o collage como um painel de vidro fosco.
+   backdrop-filter: um simples blur() cria o efeito de vidro. */
+.hero-nome {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  margin-bottom: 2.5rem;
+  width: 100%;
+}
+
+.hero-linha {
+  font-family: var(--fonte-display);
+  font-size: clamp(5.5rem, 20vw, 20rem);
+  letter-spacing: 0.04em;
+  display: inline-block;
+  line-height: 1;
+
+  /* Glassmorphism: vidro fosco escuro */
+  color: var(--branco-osso);
+  background: rgba(8, 8, 8, 0.25);
+  -webkit-backdrop-filter: blur(2px) brightness(1.1);
+  backdrop-filter: blur(2px) brightness(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 0 0.15em;
+
+  /* Efeito 3D sutil em repouso */
+  transform: perspective(1200px) rotateX(0deg) rotateY(0deg);
+  transition:
+    transform var(--transicao),
+    background var(--transicao),
+    backdrop-filter var(--transicao),
+    -webkit-backdrop-filter var(--transicao),
+    border-color var(--transicao),
+    color var(--transicao),
+    text-shadow var(--transicao);
+  cursor: default;
+}
+
+/* HOVER: o vidro "pega luz" — inclina leve em 3D, borda brilha, texto clareia */
+.hero-linha:hover {
+  background: rgba(200, 168, 130, 0.08);
+  -webkit-backdrop-filter: blur(6px) brightness(1.3);
+  backdrop-filter: blur(6px) brightness(1.3);
+  border-color: rgba(200, 168, 130, 0.3);
+  color: #FFFFFF;
+  text-shadow: 0 0 60px rgba(200, 168, 130, 0.4);
+  transform: perspective(1200px) rotateX(-1deg) rotateY(2deg) translateY(-4px);
+}
+
+/* Segunda linha — leve deslocamento pra criar ritmo 3D visual */
+.hero-linha--luiz {
+  margin-top: -0.08em;
+  margin-left: 2vw;
+}
+
+.hero-linha--luiz:hover {
+  transform: perspective(1200px) rotateX(-1deg) rotateY(2deg) translateY(-4px);
+}
+
+.hero-subtitulo {
+  font-family: var(--fonte-corpo);
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--branco-osso);
+  opacity: 0.5;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+}
+
+.hero-cta {
+  display: inline-block;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--preto);
+  background-color: var(--ambar);
+  padding: 0.85rem 2rem;
+  transition: background-color var(--transicao-rapida), transform var(--transicao-rapida);
+}
+
+.hero-cta:hover {
+  background-color: var(--branco-osso);
+  transform: translateY(-2px);
+}
+
+/* Indicador de scroll */
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 3;
+}
+
+.hero-scroll-linha {
+  display: block;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--ambar), transparent);
+  animation: pulsar-linha 2s ease-in-out infinite;
+}
+
+@keyframes pulsar-linha {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scaleY(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1.15);
+  }
+}
+
+.hero-scroll-texto {
+  font-family: var(--fonte-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  opacity: 0.5;
+}
+
+/* ============================================
+   SOBRE
+   Layout assimétrico com clip-path diagonal.
+   Também usar clip-path no foter
+   ============================================ */
+.sobre {
+  background-color: var(--grafite);
+  clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+  padding: 10rem 4vw;
+  margin: -2rem 0;
+}
+
+.sobre-inner {
+  display: flex;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sobre-imagem {
+  flex: 0 0 340px;
+  position: relative;
+}
+
+.sobre-foto {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background:
+    radial-gradient(ellipse at 30% 20%, #6B4226 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, #2C1810 0%, transparent 50%),
+    linear-gradient(160deg, #3D2410 0%, #1A0A04 100%);
+  border-radius: 2px;
+  background-image: url('./imgs/img01.jpg');
+  background-size: cover;
+  background-position: center;
+
+  /* efeito 3D sutil */
+  transform: perspective(800px) rotateY(4deg) rotateX(-2deg);
+  box-shadow:
+    -12px 20px 60px rgba(0, 0, 0, 0.6),
+    inset 0 0 80px rgba(0, 0, 0, 0.3);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.sobre-foto:hover {
+  transform: perspective(800px) rotateY(0deg) rotateX(0deg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.sobre-badge {
+  position: absolute;
+  bottom: -1.25rem;
+  right: -1.25rem;
+  background-color: var(--ambar);
+  color: var(--preto);
+  font-family: var(--fonte-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+}
+
+.sobre-texto {
+  flex: 1;
+}
+
+.sobre-titulo {
+  font-family: var(--fonte-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  color: var(--branco-osso);
+}
+
+.sobre-texto p {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  max-width: 52ch;
+}
+
+.sobre-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sobre-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sobre-stat-numero {
+  font-family: var(--fonte-display);
+  font-size: 2.2rem;
+  color: var(--ambar);
+  line-height: 1;
+}
+
+.sobre-stat-label {
+  font-family: var(--fonte-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+}
+
+/* ============================================
+   PORTFOLIO
+   Grid com cards que revelam cor no hover,
+   efeito 3D via perspective e transform.
+   ============================================ */
+.portfolio {
+  padding: 8rem 4vw;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.portfolio-header {
+  margin-bottom: 3rem;
+}
+
+.portfolio-titulo {
+  font-family: var(--fonte-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--branco-osso);
+  line-height: 1;
+}
+
+/* Grade: dois cards normais + um grande, alternando */
+.portfolio-grade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.portfolio-card {
+  flex: 1 1 280px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+  /* efeito 3D no hover */
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+  transition: transform var(--transicao), box-shadow var(--transicao);
+}
+
+.portfolio-card--grande {
+  flex: 2 1 500px;
+}
+
+.portfolio-card:hover {
+  transform: perspective(1000px) rotateX(-2deg) rotateY(2deg) translateY(-6px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  z-index: 2;
+}
+
+.portfolio-card-imagem {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+
+  /* começa em preto e branco, revela cor no hover */
+  filter: grayscale(100%) brightness(0.75);
+  transition: filter var(--transicao), transform var(--transicao);
+  transform: scale(1);
+}
+
+.portfolio-card--grande .portfolio-card-imagem {
+  aspect-ratio: 16 / 9;
+}
+
+.portfolio-card:hover .portfolio-card-imagem {
+  filter: grayscale(0%) brightness(0.9);
+  transform: scale(1.04);
+}
+
+/* Info aparece deslizando de baixo pra cima no hover */
+.portfolio-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(8, 8, 8, 0.95) 0%, transparent 100%);
+  transform: translateY(30%);
+  opacity: 0;
+  transition: transform var(--transicao), opacity var(--transicao);
+}
+
+.portfolio-card:hover .portfolio-card-info {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.portfolio-card-categoria {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  margin-bottom: 0.3rem;
+}
+
+.portfolio-card-titulo {
+  font-family: var(--fonte-display);
+  font-size: 1.4rem;
+  color: var(--branco-osso);
+  font-weight: 400;
+}
+
+/* Gradientes fotográficos nos cards para testar ou quando não houver imagens*/
+/* Gradientes podem ser removidos depois */
+.grad-1 {
+  background:
+    radial-gradient(ellipse at 20% 40%, #5C3D2E 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, #8B6040 0%, transparent 50%),
+    linear-gradient(160deg, #2A1A10 0%, #6B4028 50%, #1A0C06 100%);
+  background-image: url('./imgs/trabalho-01.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.grad-2 {
+  background:
+    radial-gradient(ellipse at 60% 30%, #3D3D4A 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 70%, #1A1A24 0%, transparent 50%),
+    linear-gradient(200deg, #0A0A12 0%, #2A2A3A 50%, #08080E 100%);
+  background-image: url('./imgs/trabalho-02.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.grad-3 {
+  background:
+    radial-gradient(ellipse at 40% 50%, #4A3020 0%, transparent 60%),
+    radial-gradient(ellipse at 85% 15%, #6B4A30 0%, transparent 45%),
+    linear-gradient(120deg, #1A1008 0%, #5A3820 45%, #2A1A0C 100%);
+  background-image: url('./imgs/trabalho-03.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.grad-4 {
+  background:
+    radial-gradient(ellipse at 50% 20%, #6B6B5A 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 80%, #3A3A2E 0%, transparent 55%),
+    linear-gradient(180deg, #1A1A14 0%, #4A4A38 50%, #0E0E0A 100%);
+  background-image: url('./imgs/trabalho-04-2.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.grad-5 {
+  background:
+    radial-gradient(ellipse at 70% 60%, #7A4A20 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 25%, #4A2C10 0%, transparent 50%),
+    linear-gradient(140deg, #0E0804 0%, #5A3418 40%, #2A1808 70%, #0A0604 100%);
+  background-image: url('./imgs/trabalho-05-2.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+/* =====================================================
+   CHECKBOX WORKAROUND — esconde os inputs do  visual
+   ===================================================== */
+.modal-toggle {
+  display: none;
+}
+
+/* Label vira o "clicável" do card inteiro */
+.portfolio-card-label {
+  display: block;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hint de clique aparece junto com as infos no hover */
+.portfolio-card-hint {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  opacity: 0.7;
+  margin-top: 0.4rem;
+}
+
+/* ============================================
+   MODAL ROLO DE CÂMERA
+   Escondido por padrão. Aparece quando o
+   checkbox correspondente está :checked.
+   ============================================ */
+.rolo-modal {
+  display: none;
+  /* escondido por padrão */
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(4, 3, 2, 0.96);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: rolo-entra 0.4s ease;
+}
+
+@keyframes rolo-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Checkbox workaround: quando marcado, mostra o modal seguinte */
+.modal-toggle:checked+article+.rolo-modal {
+  display: flex;
+}
+
+.rolo-fechar {
+  position: absolute;
+  top: 2rem;
+  right: 2.5rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--transicao-rapida);
+}
+
+.rolo-fechar:hover {
+  opacity: 1;
+}
+
+.rolo-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.rolo-categoria {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  margin-bottom: 0.5rem;
+}
+
+.rolo-titulo {
+  font-family: var(--fonte-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--branco-osso);
+  font-weight: 400;
+}
+
+/* O ROLO DE FILME ANTIGO: estrutura visual com perfurações */
+.rolo-filme {
+  width: 100%;
+  max-width: 900px;
+  background: #0A0806;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.8);
+}
+
+/* Perfurações do rolo — geradas com gradiente repetido */
+.rolo-perfuracao {
+  height: 28px;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0px,
+      transparent 12px,
+      #1A1410 12px,
+      #1A1410 20px,
+      transparent 20px,
+      transparent 32px);
+  position: relative;
+}
+
+/* Buraquinhos das perfurações via ::before */
+.rolo-perfuracao::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0px,
+      transparent 12px,
+      #050403 12px,
+      #050403 20px,
+      transparent 20px,
+      transparent 32px);
+  border-radius: 2px;
+}
+
+.rolo-perfuracao--topo {
+  margin-bottom: 4px;
+}
+
+.rolo-perfuracao--base {
+  margin-top: 4px;
+}
+
+/* Faixa de fotos — scroll horizontal animado */
+.rolo-fotos {
+  display: flex;
+  gap: 0;
+  height: 280px;
+  /* A faixa precisa faz translateX(-1000%) e volta
+     pro ponto inicial  idêntico das fotos,  */
+  animation: rolo-passa 16s linear infinite;
+}
+
+@keyframes rolo-passa {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.rolo-foto {
+  flex: 0 0 320px;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: sepia(20%) brightness(0.85);
+  transition: filter var(--transicao);
+  border-right: 3px solid #0A0806;
+}
+
+.rolo-foto:hover {
+  filter: sepia(0%) brightness(1);
+}
+
+/* ============================================
+   CONTATO
+   Formulário simples com campos animados.
+   ============================================ */
+.contato {
+  background-color: var(--grafite);
+  clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 96%);
+  padding: 10rem 4vw;
+  margin: -2rem 0 0;
+}
+
+.contato-inner {
+  display: flex;
+  gap: 6rem;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contato-texto {
+  flex: 1;
+}
+
+.contato-titulo {
+  font-family: var(--fonte-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+  color: var(--branco-osso);
+}
+
+.contato-texto p {
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  max-width: 40ch;
+  margin-bottom: 2rem;
+}
+
+.contato-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contato-link {
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  color: var(--ambar);
+  text-decoration: none;
+  transition: opacity var(--transicao-rapida);
+}
+
+.contato-link:hover {
+  opacity: 0.7;
+}
+
+/* Formulário */
+.contato-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-campo {
+  position: relative;
+}
+
+.form-campo input,
+.form-campo textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1rem 0 0.75rem;
+  color: var(--branco-osso);
+  font-family: var(--fonte-corpo);
+  font-size: 0.95rem;
+  font-weight: 300;
+  outline: none;
+  resize: none;
+  transition: border-color var(--transicao-rapida);
+}
+
+.form-campo textarea {
+  min-height: 100px;
+}
+
+/* Label flutua quando input tem conteúdo ou está em foco */
+.form-campo label {
+  position: absolute;
+  top: 1rem;
+  left: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-secundario);
+  pointer-events: none;
+  transition: top var(--transicao-rapida), font-size var(--transicao-rapida), color var(--transicao-rapida);
+}
+
+/* Label sobe quando input está em foco ou preenchido (placeholder=" " é o truque) */
+.form-campo input:focus~label,
+.form-campo input:not(:placeholder-shown)~label,
+.form-campo textarea:focus~label,
+.form-campo textarea:not(:placeholder-shown)~label {
+  top: -0.75rem;
+  font-size: 0.62rem;
+  color: var(--ambar);
+}
+
+/* Linha animada que cresce no foco */
+.form-linha {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--ambar);
+  transition: width var(--transicao);
+}
+
+.form-campo input:focus~.form-linha,
+.form-campo textarea:focus~.form-linha {
+  width: 100%;
+}
+
+.form-campo input:focus,
+.form-campo textarea:focus {
+  border-bottom-color: transparent;
+}
+
+.form-botao {
+  align-self: flex-start;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--preto);
+  background-color: var(--ambar);
+  border: none;
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  transition: background-color var(--transicao-rapida), transform var(--transicao-rapida);
+}
+
+.form-botao:hover {
+  background-color: var(--branco-osso);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   RODAPÉ
+   ============================================ */
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 2rem 4vw;
+  background-color: var(--preto);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.rodape-logo {
+  font-family: var(--fonte-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: var(--ambar);
+}
+
+.rodape-copy {
+  font-family: var(--fonte-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--texto-secundario);
+}
+
+.rodape-feito {
+  font-family: var(--fonte-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--texto-secundario);
+  opacity: 0.5;
+}
+
+/* ============================================
+   RESPONSIVIDADE — MOBILE FIRST
+   Base já é mobile. Media queries adicionam
+   complexidade conforme a tela cresce.
+   ============================================ */
+
+/* Tablet: 640px+ */
+@media (min-width: 640px) {
+  .cabecalho {
+    padding: 1.5rem 2rem;
+  }
+
+  .sobre-inner {
+    flex-direction: column;
+  }
+
+  .sobre-imagem {
+    flex: none;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .contato-inner {
+    flex-direction: column;
+    gap: 3rem;
+  }
+}
+
+/* Desktop pequeno: 900px+ */
+@media (min-width: 900px) {
+  .sobre-inner {
+    flex-direction: row;
+  }
+
+  .sobre-imagem {
+    flex: 0 0 300px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+
+  .contato-inner {
+    flex-direction: row;
+    gap: 6rem;
+  }
+}
+
+/* Desktop grande: 1200px+ */
+@media (min-width: 1200px) {
+  .sobre-imagem {
+    flex: 0 0 340px;
+  }
+}
+
+/* Mobile: até 640px */
+@media (max-width: 640px) {
+
+  /* Sem scroll horizontal em toda a página */
+  body {
+    overflow-x: hidden;
+  }
+
+  .cabecalho {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .cabecalho-nav {
+    gap: 1.25rem;
+  }
+
+  .cabecalho-nav a {
+    font-size: 0.65rem;
+  }
+
+  .hero {
+    padding: 0 5vw;
+  }
+
+  .hero-cta {
+    font-size: 0.7rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  /* Grid do collage vira 2 colunas em mobile */
+  .hero-collage {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .sobre {
+    padding: 8rem 6vw;
+    clip-path: polygon(0 2%, 100% 0, 100% 98%, 0 100%);
+  }
+
+  .sobre-inner {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .sobre-imagem {
+    flex: none;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .sobre-stats {
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .portfolio {
+    padding: 5rem 4vw;
+  }
+
+  .portfolio-card {
+    flex: 1 1 100%;
+  }
+
+  .portfolio-card--grande {
+    flex: 1 1 100%;
+  }
+
+  /* MODAL — ocupa a tela toda com padding seguro */
+  .rolo-modal {
+    padding: 1.25rem 1rem;
+    justify-content: flex-start;
+    padding-top: 4rem;
+    overflow-y: auto;
+  }
+
+  /* Botão fechar dentro da tela, no topo */
+  .rolo-fechar {
+    top: 1.25rem;
+    right: 1.25rem;
+    font-size: 0.8rem;
+    background: rgba(8, 8, 8, 0.8);
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(200, 168, 130, 0.3);
+  }
+
+  .rolo-header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  /* Rolo de filme menor em mobile */
+  .rolo-filme {
+    width: 100%;
+  }
+
+  .rolo-fotos {
+    height: 180px;
+  }
+
+  .rolo-foto {
+    flex: 0 0 200px;
+  }
+
+  .rolo-perfuracao {
+    height: 20px;
+  }
+
+  .contato {
+    padding: 8rem 6vw;
+    clip-path: polygon(0 0, 100% 2%, 100% 100%, 0 98%);
+  }
+
+  .contato-inner {
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .rodape {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+}
